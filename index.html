@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FD Calculator</title>
+    <style>
+        <style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background-color:rgb(9, 180, 243);
+}
+.Calculator{
+    width:550px;
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(15px);
+    padding:35px;
+    border-radius:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+    border:1px solid rgba(255,255,255,0.5);
+    transition:0.3s;
+}
+h1{
+    text-align:center;
+    margin-bottom:25px;
+    color:#6a1b9a;
+    font-size:38px;
+}
+.input-section{
+    margin-bottom:25px;
+}
+label h2{
+    font-size:20px;
+    margin-bottom:10px;
+    color:#333;
+}
+input[type="range"]{
+    width:100%;
+    height:10px;
+    appearance:none;
+    border-radius:20px;
+    background:linear-gradient(to right,#ff758c,#ff7eb3);
+    outline:none;
+    cursor:pointer;
+}
+input[type="range"]::-webkit-slider-thumb{
+    appearance:none;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    background:white;
+    border:3px solid #ff4f81;
+    cursor:pointer;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+span{
+    display:block;
+    margin-top:10px;
+    font-size:18px;
+    font-weight:bold;
+    color:#e91e63;
+}
+#btn{
+    width:100%;
+    height:60px;
+    border:none;
+    border-radius:40px;
+    font-size:22px;
+    font-weight:bold;
+    color:white;
+    cursor:pointer;
+    background:linear-gradient(135deg,#ff416c,#ff4b2b);
+    transition:0.3s;
+    margin-top:15px;
+    box-shadow:0 8px 20px rgba(255,75,43,0.4);
+}
+#btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(255,75,43,0.5);
+}
+.output-section{
+    margin-top:25px;
+    background:#f8f4ff;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:inset 0 0 10px rgba(0,0,0,0.05);
+}
+.output-section p{
+    font-size:20px;
+    margin:12px 0;
+    color:#444;
+    font-weight:600;
+}
+#investment-amount,
+#estimates-returns,
+#total-value{
+    color:#4a148c;
+    font-weight:bold;
+}
+</style>
+    </style>
+</head>
+<body>
+    <div class="Calculator">
+        <h1>FD Calculator</h1>
+        <div class="input-section">
+            <label for="investment"><h2>Total Investment</h2></label>
+            <input type="range" id="investment" min="1000" max="1000000" step="1000" value="10000">
+            <span id="investment-value">1000</span>
+        </div>
+        <div class="input-section">
+            <label for="interest-rate"><h2>Total Rate of Interest</h2></label>
+            <input type="range" id="interest-rate" min="1" max="18" step="0.1" value="6.5">
+            <span id="interest-rate-value">6.5%</span>
+        </div>
+        <div class="input-section">
+            <label for="time-period"><h2>Total Time</h2></label>
+            <input type="range" id="time-period" min="1" max="60" step="1" value="6">
+            <span id="time-period-value">6</span>
+        </div>
+        <button onclick="calculate()" id="btn">Invest Now</button><br>
+        <div class="output-section">
+            <p>Invested Amount : <span id="investment-amount">---</span></p>
+            <p>initial returns : <span id="estimates-returns">---</span></p>
+            <p>time : <span id="total-value">---</span></p>
+        </div>
+    </div>
+</body>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const investmentInput = document.getElementById("investment");
+    const interestRateInput = document.getElementById("interest-rate");
+    const timeperiodInput = document.getElementById("time-period");
+    investmentInput.addEventListener("input", function () {
+        document.getElementById("investment-value").innerText =
+            parseFloat(this.value).toLocaleString('en-IN');
+    });
+    interestRateInput.addEventListener("input", function () {
+        document.getElementById("interest-rate-value").innerText =
+            parseFloat(this.value).toFixed(1) + "%";
+    });
+    timeperiodInput.addEventListener("input", function () {
+        document.getElementById("time-period-value").innerText =
+            this.value + " Years";
+    });
+});
+
+calculate = function () {
+    const p = parseFloat(document.getElementById("investment").value);
+    const r = parseFloat(document.getElementById("interest-rate").value);
+    const t = parseFloat(document.getElementById("time-period").value);
+    const n = 4;
+    const total = p * Math.pow(1 + (r / 100) / n, n * t);
+    const interest = total - p;
+    document.getElementById("investment-amount").innerText = p.toLocaleString('en-IN');
+    document.getElementById("estimates-returns").innerText = interest.toFixed(2);
+    document.getElementById("total-value").innerText = total.toFixed(2);
+}
+</script>
+</html>
